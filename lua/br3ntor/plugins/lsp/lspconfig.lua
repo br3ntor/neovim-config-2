@@ -70,6 +70,7 @@ return {
 					"<cmd>Telescope lsp_definitions<CR>",
 					{ desc = "Go to definition", buffer = ev.buf }
 				)
+				keymap.set("n", "gR", "<cmd>Telescope lsp_references<CR>", { desc = "References", buffer = ev.buf })
 				keymap.set(
 					"n",
 					"<leader>D",
