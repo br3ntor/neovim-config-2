@@ -47,7 +47,7 @@ case $OS in
         echo -e "${YELLOW}Detected: $OS${NC}"
         echo "Installing packages with apt..."
         sudo apt update
-        sudo apt install -y gcc ripgrep fd-find nodejs npm python3 python3-venv make
+        sudo apt install -y gcc curl ripgrep fd-find nodejs npm python3 python3-venv make
         # Create symlink for fd if not present (Ubuntu/Debian package installs as fdfind)
         if ! command -v fd &> /dev/null && command -v fdfind &> /dev/null; then
             echo "Creating fd symlink..."
@@ -63,6 +63,8 @@ case $OS in
         echo -e "${RED}Unsupported OS: $OS${NC}"
         echo "Please manually install:"
         echo "  - gcc"
+        echo "  - tree-sitter CLI (>=0.26)"
+        echo "  - curl"
         echo "  - ripgrep"
         echo "  - fd"
         echo "  - nodejs and npm"
