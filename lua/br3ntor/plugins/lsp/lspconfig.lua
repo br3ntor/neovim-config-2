@@ -71,6 +71,10 @@ return {
 					{ desc = "Go to definition", buffer = ev.buf }
 				)
 				keymap.set("n", "gR", "<cmd>Telescope lsp_references<CR>", { desc = "References", buffer = ev.buf })
+				keymap.set("n", "<leader>fs", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", {
+					desc = "Workspace symbols",
+					buffer = ev.buf,
+				})
 				keymap.set(
 					"n",
 					"<leader>D",

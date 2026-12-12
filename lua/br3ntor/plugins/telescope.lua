@@ -31,9 +31,11 @@ return {
 
 		vim.keymap.set("n", "<leader>fr", builtin.oldfiles, { desc = "Recent files" })
 		vim.keymap.set("n", "<leader>fc", builtin.grep_string, { desc = "Grep string under cursor" })
+		vim.keymap.set("v", "<leader>fc", builtin.grep_string, { desc = "Grep selection" })
 		vim.keymap.set("n", "<leader>fw", function()
 			local word = vim.fn.expand("<cword>")
 			require("telescope.builtin").live_grep({ default_text = word })
 		end, { desc = "Live grep for word under cursor" })
+		vim.keymap.set("n", "<leader>f/", builtin.current_buffer_fuzzy_find, { desc = "Fuzzy find in buffer" })
 	end,
 }
